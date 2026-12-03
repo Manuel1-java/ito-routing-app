@@ -81,17 +81,16 @@
           </button>
         </form>
 
-        <div v-if="modoAuth === 'login'" class="accesos-rapidos">
+        <div v-if="modoAuth === 'login' && cuentasDemo.length > 0" class="accesos-rapidos">
           <span>Cuentas de prueba:</span>
           <div class="botones-demo">
-            <button type="button" @click="rellenarDemo('admin@itoaxaca.edu.mx', 'admin123')">
-              Admin
-            </button>
-            <button type="button" @click="rellenarDemo('moderador@itoaxaca.edu.mx', 'mod123')">
-              Moderador
-            </button>
-            <button type="button" @click="rellenarDemo('20161247@itoaxaca.edu.mx', 'est123')">
-              Estudiante
+            <button
+              v-for="demo in cuentasDemo"
+              :key="demo.etiqueta"
+              type="button"
+              @click="rellenarDemo(demo.correo, demo.password)"
+            >
+              {{ demo.etiqueta }}
             </button>
           </div>
         </div>
@@ -512,6 +511,24 @@ const cerrar = () => {
   limpiarFeedback();
   emit('cerrar');
 };
+
+const cuentasDemo = [
+  {
+    etiqueta: 'Admin',
+    correo: import.meta.env.VITE_DEMO_ADMIN_EMAIL,
+    password: import.meta.env.VITE_DEMO_ADMIN_PASS
+  },
+  {
+    etiqueta: 'Moderador',
+    correo: import.meta.env.VITE_DEMO_MOD_EMAIL,
+    password: import.meta.env.VITE_DEMO_MOD_PASS
+  },
+  {
+    etiqueta: 'Estudiante',
+    correo: import.meta.env.VITE_DEMO_EST_EMAIL,
+    password: import.meta.env.VITE_DEMO_EST_PASS
+  }
+].filter((c) => c.correo && c.password);
 
 const rellenarDemo = (correo, password) => {
   formAuth.value.correo = correo;

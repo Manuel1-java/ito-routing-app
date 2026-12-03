@@ -1,9 +1,9 @@
 import { ref } from 'vue';
 
-export const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://ito-routing-api.onrender.com/api';
+export const API_BASE_URL = import.meta.env.VITE_API_URL;
 
-const TOKEN_KEY = 'ito_routing_token';
-const USER_KEY = 'ito_routing_user';
+const TOKEN_KEY = import.meta.env.VITE_TOKEN_KEY;
+const USER_KEY = import.meta.env.VITE_USER_KEY;
 
 export const tokenActual = ref(localStorage.getItem(TOKEN_KEY) || '');
 export const usuarioActual = ref(

@@ -7,6 +7,7 @@ const DATA_KEY = 'datos_campus_v1';
 
 export const versionCampusLocal = ref(0);
 export const estadoSync = ref('offline');
+export const ultimoErrorSync = ref('');
 
 const suscriptores = new Set();
 let promesaCargaInicial = null;
@@ -111,7 +112,7 @@ export const sincronizarConServidor = async (versionActual = versionCampusLocal.
 
   try {
     const controlador = new AbortController();
-    const timeoutId = setTimeout(() => controlador.abort(), 5000);
+    const timeoutId = setTimeout(() => controlador.abort(), 45000);
 
     const res = await fetch(`${API_BASE_URL}/campus/sync?version=${versionActual}`, {
       signal: controlador.signal
@@ -119,6 +120,7 @@ export const sincronizarConServidor = async (versionActual = versionCampusLocal.
     clearTimeout(timeoutId);
 
     if (!res.ok) {
+      ultimoErrorSync.value = `HTTP ${res.status}`;
       estadoSync.value = 'offline';
       return null;
     }
@@ -140,7 +142,8 @@ export const sincronizarConServidor = async (versionActual = versionCampusLocal.
     }
 
     return null;
-  } catch {
+  } catch (err) {
+    ultimoErrorSync.value = err?.message || 'Error de red desconocido';
     estadoSync.value = 'offline';
     return null;
   } finally {

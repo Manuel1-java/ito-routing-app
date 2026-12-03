@@ -834,7 +834,7 @@ onMounted(() => {
   try {
     map = new maplibregl.Map({
       container: mapContainer.value,
-      style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+      style: import.meta.env.VITE_MAP_STYLE_URL,
       center: [-96.744388, 17.077856],
       zoom: 16.5,
       minZoom: 15.5,
@@ -914,7 +914,7 @@ onMounted(() => {
     map.addSource('fuente-satelite', {
       type: 'raster',
       tiles: [
-        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+        import.meta.env.VITE_MAP_SATELLITE_URL
       ],
       tileSize: 256,
       maxzoom: 18
